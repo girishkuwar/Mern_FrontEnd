@@ -10,7 +10,7 @@ const Header = () => {
 
   const logout = async () => {
     try {
-      await axios.post("http://localhost:5000/api/auth/logout", {}, {
+      await axios.post("https://mern-backend-wb89.onrender.com/api/auth/logout", {}, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${localStorage.getItem('token')}`

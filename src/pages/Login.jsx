@@ -11,7 +11,7 @@ function Login() {
   const nav = useNavigate();
 
   const handleLogin = async () => {
-    const res = await axios.post("http://localhost:5000/api/auth/login", { email, password });
+    const res = await axios.post("https://mern-backend-wb89.onrender.com/api/auth/login", { email, password });
     localStorage.setItem("token", res.data.token);
     localStorage.setItem("user", JSON.stringify(res.data.user)); // user has role info
     res.data.user.role === "admin" ? nav("/admin") : nav("/dashboard");

@@ -8,7 +8,7 @@ const UploadList = () => {
 
   const fetchUploads = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/uploads', {
+      const res = await axios.get('https://mern-backend-wb89.onrender.com/api/admin/uploads', {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }

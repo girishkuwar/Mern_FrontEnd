@@ -40,7 +40,7 @@ const AdminDashboard = () => {
 
   const handleLogout = async () => {
     try {
-      await axios.post("http://localhost:5000/api/auth/logout", {}, {
+      await axios.post("https://mern-backend-wb89.onrender.com/api/auth/logout", {}, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -56,7 +56,7 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/admin/stats');
+        const res = await axios.get('https://mern-backend-wb89.onrender.com/api/admin/stats');
         setStats(res.data);
       } catch (err) {
         console.error('Failed to fetch stats', err);

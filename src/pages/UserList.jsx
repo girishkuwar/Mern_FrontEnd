@@ -7,7 +7,7 @@ const UserList = () => {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/users', {
+      const res = await axios.get('https://mern-backend-wb89.onrender.com/api/admin/users', {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }
@@ -25,7 +25,7 @@ const UserList = () => {
     if (!window.confirm("Are you sure you want to delete this user?")) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/admin/users/${userId}`, {
+      await axios.delete(`https://mern-backend-wb89.onrender.com/api/admin/users/${userId}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }
@@ -39,7 +39,7 @@ const UserList = () => {
   const handleRoleChange = async (userId, newRole) => {
     try {
       await axios.put(
-        `http://localhost:5000/api/admin/users/${userId}/role`,
+        `https://mern-backend-wb89.onrender.com/api/admin/users/${userId}/role`,
         { role: newRole },
         {
           headers: {

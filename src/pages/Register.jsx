@@ -22,7 +22,7 @@ function Register() {
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:5000/api/auth/register", form);
+      await axios.post("https://mern-backend-wb89.onrender.com/api/auth/register", form);
       alert("Registered successfully! Please login.");
       navigate("/login");
     } catch (err) {

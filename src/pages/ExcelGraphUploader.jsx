@@ -68,7 +68,7 @@ const ExcelGraphUploader = () => {
       setFileName(file.name);
 
       try {
-        await axios.post("http://localhost:5000/api/excel/save", {
+        await axios.post("https://mern-backend-wb89.onrender.com/api/excel/save", {
           data: jsonData,
           name: file.name
         }, {
@@ -260,7 +260,7 @@ const ExcelGraphUploader = () => {
     const fetchUpload = async () => {
       if (!id) return;
       try {
-        const res = await axios.get(`http://localhost:5000/api/excel/${id}`, {
+        const res = await axios.get(`https://mern-backend-wb89.onrender.com/api/excel/${id}`, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         const jsonData = res.data.data;
